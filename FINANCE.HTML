@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance A-Z Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #0a1929 0%, #1a365d 50%, #2d5a8c 100%);
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            top: -200px;
+            right: -200px;
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        body::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            bottom: -150px;
+            left: -150px;
+            animation: pulse 6s ease-in-out infinite reverse;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cover-page {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 20px;
+            box-shadow: 0 30px 90px rgba(0, 0, 0, 0.4);
+            padding: 80px 60px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            margin-bottom: 40px;
+        }
+
+        .accent-line {
+            width: 120px;
+            height: 4px;
+            background: linear-gradient(90deg, #3b82f6, #10b981);
+            margin: 0 auto 30px;
+            border-radius: 2px;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: #64748b;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 20px;
+            font-family: 'Arial', sans-serif;
+        }
+
+        h1 {
+            font-size: 72px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 50%, #10b981 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+            letter-spacing: -2px;
+        }
+
+        .tagline {
+            font-size: 28px;
+            color: #334155;
+            margin-bottom: 40px;
+            font-weight: 400;
+            line-height: 1.6;
+        }
+
+        .description {
+            font-size: 18px;
+            color: #64748b;
+            line-height: 1.8;
+            max-width: 600px;
+            margin: 0 auto 50px;
+        }
+
+        .alphabet-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 50px;
+        }
+
+        .letter {
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+            border-radius: 8px;
+            font-weight: 700;
+            color: #475569;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            font-family: 'Arial', sans-serif;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .letter:hover {
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.4);
+        }
+
+        .letter.active {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            border-color: #047857;
+        }
+
+        .footer {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            color: #64748b;
+            font-size: 16px;
+        }
+
+        .linkedin-icon {
+            width: 28px;
+            height: 28px;
+            fill: #0077b5;
+        }
+
+        .author {
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .content-section {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 20px;
+            box-shadow: 0 30px 90px rgba(0, 0, 0, 0.4);
+            padding: 60px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .back-btn {
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.4);
+        }
+
+        .letter-title {
+            font-size: 48px;
+            font-weight: 700;
+            color: #1e40af;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .term-card {
+            background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 25px;
+            border-left: 5px solid #3b82f6;
+            transition: all 0.3s ease;
+        }
+
+        .term-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.15);
+        }
+
+        .term-name {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 15px;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .term-description {
+            font-size: 18px;
+            color: #475569;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 768px) {
+            .cover-page, .content-section {
+                padding: 40px 30px;
+            }
+
+            h1 {
+                font-size: 48px;
+            }
+
+            .tagline {
+                font-size: 22px;
+            }
+
+            .description {
+                font-size: 16px;
+            }
+
+            .letter {
+                width: 35px;
+                height: 35px;
+                font-size: 14px;
+            }
+
+            .letter-title {
+                font-size: 36px;
+            }
+
+            .term-name {
+                font-size: 24px;
+            }
+
+            .term-description {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="coverPage" class="cover-page">
+            <div class="accent-line"></div>
+            <div class="subtitle">Complete Guide</div>
+            <h1>Finance A-Z</h1>
+            <div class="tagline">Your Comprehensive Dictionary of Financial Terms</div>
+            <div class="description">
+                From Assets to Zero-Coupon Bonds — Master every essential finance term you need to know for personal and professional success.
+            </div>
+            
+            <div class="alphabet-grid">
+                <div class="letter" onclick="showLetter('A')">A</div>
+                <div class="letter" onclick="showLetter('B')">B</div>
+                <div class="letter" onclick="showLetter('C')">C</div>
+                <div class="letter" onclick="showLetter('D')">D</div>
+                <div class="letter" onclick="showLetter('E')">E</div>
+                <div class="letter" onclick="showLetter('F')">F</div>
+                <div class="letter" onclick="showLetter('G')">G</div>
+                <div class="letter" onclick="showLetter('H')">H</div>
+                <div class="letter" onclick="showLetter('I')">I</div>
+                <div class="letter" onclick="showLetter('J')">J</div>
+                <div class="letter" onclick="showLetter('K')">K</div>
+                <div class="letter" onclick="showLetter('L')">L</div>
+                <div class="letter" onclick="showLetter('M')">M</div>
+                <div class="letter" onclick="showLetter('N')">N</div>
+                <div class="letter" onclick="showLetter('O')">O</div>
+                <div class="letter" onclick="showLetter('P')">P</div>
+                <div class="letter" onclick="showLetter('Q')">Q</div>
+                <div class="letter" onclick="showLetter('R')">R</div>
+                <div class="letter" onclick="showLetter('S')">S</div>
+                <div class="letter" onclick="showLetter('T')">T</div>
+                <div class="letter" onclick="showLetter('U')">U</div>
+                <div class="letter" onclick="showLetter('V')">V</div>
+                <div class="letter" onclick="showLetter('W')">W</div>
+                <div class="letter" onclick="showLetter('X')">X</div>
+                <div class="letter" onclick="showLetter('Y')">Y</div>
+                <div class="letter" onclick="showLetter('Z')">Z</div>
+            </div>
+
+            <div class="footer">
+                <svg class="linkedin-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                </svg>
+                <span>Published on <span class="author">LinkedIn</span></span>
+            </div>
+        </div>
+
+        <div id="contentSection" class="content-section">
+            <button class="back-btn" onclick="showCover()">← Back to A-Z</button>
+            <div class="letter-title" id="letterTitle"></div>
+            <div id="termsContainer"></div>
+        </div>
+    </div>
+
+    <script>
+        const financeTerms = {
+            A: [
+                { name: "Assets", description: "Resources with economic value that a company owns or controls to generate future cash flows." },
+                { name: "Acquisition", description: "When one company purchases most or all of another company's shares to gain control — a key transaction type in M&A advisory." },
+                { name: "Amortization", description: "The gradual reduction of debt through scheduled payments or the allocation of an intangible asset's cost over time." },
+                { name: "Annual Report", description: "A comprehensive document detailing a company's financial performance and operations over the fiscal year." },
+                { name: "Arbitrage", description: "Simultaneously buying and selling an asset in different markets to profit from price differences." }
+            ],
+            B: [
+                { name: "Balance Sheet", description: "A financial statement showing what a company owns, owes, and what shareholders have invested — a core IB analysis tool." },
+                { name: "Bonds", description: "Debt securities issued by corporations or governments, promising to pay periodic interest and return principal at maturity." },
+                { name: "Bankruptcy", description: "Legal process when a company or individual cannot repay outstanding debts — crucial in restructuring advisory." },
+                { name: "Bull Market", description: "A market condition characterized by rising asset prices and investor optimism." },
+                { name: "Bear Market", description: "A market condition where prices fall 20% or more from recent highs, reflecting widespread pessimism." }
+            ],
+            C: [
+                { name: "Capital", description: "Financial resources used to fund operations, acquisitions, or expansion — the backbone of corporate finance." },
+                { name: "Cash Flow", description: "Net amount of cash moving in and out of a business — critical for valuation and solvency analysis." },
+                { name: "Collateral", description: "An asset pledged by a borrower to secure a loan, which the lender can seize if the loan defaults." },
+                { name: "Commodities", description: "Raw materials or primary products traded on exchanges, such as oil, gold, and wheat." },
+                { name: "Compound Interest", description: "Interest calculated on the initial principal and accumulated interest from previous periods." }
+            ],
+            D: [
+                { name: "Dividends", description: "Profit portions distributed to shareholders, reflecting a company's financial stability and return policy." },
+                { name: "Debt", description: "Money borrowed by a company or individual that must be repaid with interest." },
+                { name: "Depreciation", description: "The systematic allocation of a tangible asset's cost over its useful life." },
+                { name: "Diversification", description: "Risk management strategy of spreading investments across various assets to reduce exposure." },
+                { name: "Due Diligence", description: "Comprehensive investigation and analysis conducted before a transaction to assess risks and opportunities." }
+            ],
+            E: [
+                { name: "Equity", description: "Ownership interest in a company — central to valuation, capital structure, and IPO discussions." },
+                { name: "EBITDA", description: "Earnings Before Interest, Taxes, Depreciation, and Amortization — a key metric for operational performance." },
+                { name: "Enterprise Value", description: "Total value of a company including market cap, debt, and cash — used extensively in M&A valuations." },
+                { name: "ETF (Exchange-Traded Fund)", description: "Investment fund traded on stock exchanges, holding assets like stocks, commodities, or bonds." },
+                { name: "Earnings Per Share (EPS)", description: "Portion of a company's profit allocated to each outstanding share of common stock." }
+            ],
+            F: [
+                { name: "Futures", description: "Derivative contracts obligating parties to transact an asset at a future date — essential in risk management." },
+                { name: "Fiscal Year", description: "A 12-month period used by companies for accounting and financial reporting purposes." },
+                { name: "Financial Modeling", description: "Creating mathematical representations of a company's operations to forecast future performance." },
+                { name: "Fixed Income", description: "Investments that provide returns in the form of fixed periodic payments, like bonds." },
+                { name: "Foreclosure", description: "Legal process where a lender takes possession of property after the borrower defaults on loan payments." }
+            ],
+            G: [
+                { name: "GDP (Gross Domestic Product)", description: "Measures a country's economic output; IB professionals track this to understand macroeconomic trends." },
+                { name: "Goodwill", description: "Intangible asset arising when a company acquires another for more than the fair value of its net assets." },
+                { name: "Gross Margin", description: "Percentage of revenue remaining after deducting cost of goods sold — indicates pricing power and efficiency." },
+                { name: "Growth Rate", description: "The percentage increase in a specific metric over a period, often used for revenue or earnings." },
+                { name: "Guarantor", description: "A party that agrees to be responsible for another's debt or obligation if they default." }
+            ],
+            H: [
+                { name: "Hedge", description: "Risk-reducing strategies used to protect portfolios or corporate exposures from market movements." },
+                { name: "Holding Company", description: "A parent corporation that owns enough stock in other companies to control their management and operations." },
+                { name: "Hostile Takeover", description: "Acquisition attempt made directly to shareholders without approval from the target company's board." },
+                { name: "High-Yield Bonds", description: "Bonds with lower credit ratings offering higher returns to compensate for increased default risk." },
+                { name: "Hedging", description: "Taking an offsetting position in a related security to minimize the risk of adverse price movements." }
+            ],
+            I: [
+                { name: "Inflation", description: "Rising price levels over time; impacts interest rates, valuations, and investment decisions." },
+                { name: "IPO (Initial Public Offering)", description: "Process where a private company offers shares to the public for the first time." },
+                { name: "Interest Rate", description: "Percentage charged on borrowed money or earned on investments over a specified period." },
+                { name: "Investment Banking", description: "Financial services sector focused on capital raising, M&A advisory, and complex financial transactions." },
+                { name: "Insider Trading", description: "Illegal practice of trading securities based on material non-public information." }
+            ],
+            J: [
+                { name: "Junk Bonds", description: "High-yield, high-risk bonds issued by companies with low credit ratings — analyzed deeply in debt capital markets." },
+                { name: "Joint Venture", description: "Business arrangement where two or more parties pool resources for a specific project or objective." },
+                { name: "Jumbo Loan", description: "Mortgage that exceeds conforming loan limits set by government-sponsored enterprises." },
+                { name: "Junior Debt", description: "Debt that ranks below senior debt in priority for repayment during liquidation or bankruptcy." }
+            ],
+            K: [
+                { name: "KPI (Key Performance Indicator)", description: "Metrics used to measure a company's operational and financial performance." },
+                { name: "Keynesian Economics", description: "Economic theory advocating government intervention to manage economic cycles and employment levels." },
+                { name: "Kicker", description: "Additional feature added to a debt instrument to make it more attractive to investors." }
+            ],
+            L: [
+                { name: "Liability", description: "Obligations a company must pay in the future — crucial for analyzing leverage and solvency." },
+                { name: "Leverage", description: "Using borrowed capital to increase the potential return on investment." },
+                { name: "Liquidity", description: "Ease with which an asset can be converted into cash without significant price change." },
+                { name: "LBO (Leveraged Buyout)", description: "Acquisition of a company using significant amounts of borrowed money to meet the purchase cost." },
+                { name: "Letter of Credit", description: "Bank guarantee ensuring a seller receives payment from a buyer in international trade transactions." }
+            ],
+            M: [
+                { name: "Mutual Funds", description: "Pooled investments managed by professionals; common benchmarking tools in market analysis." },
+                { name: "M&A (Mergers & Acquisitions)", description: "Consolidation of companies through various financial transactions and corporate restructuring." },
+                { name: "Market Capitalization", description: "Total market value of a company's outstanding shares, calculated by multiplying share price by shares outstanding." },
+                { name: "Mortgage", description: "Loan secured by real property, where the borrower pledges the property as collateral." },
+                { name: "Maturity Date", description: "Date when a financial instrument becomes due and principal must be repaid." }
+            ],
+            N: [
+                { name: "NAV (Net Asset Value)", description: "The per-unit value of a mutual fund; reflects true fund worth after deducting liabilities." },
+                { name: "Net Income", description: "Company's total earnings after all expenses, taxes, and costs have been deducted from revenue." },
+                { name: "Net Worth", description: "Total assets minus total liabilities; represents the value owned by shareholders or individuals." },
+                { name: "Non-Performing Asset (NPA)", description: "Loan or advance where principal or interest payment remains overdue for a specified period." },
+                { name: "Nominal Value", description: "Face value of a security stated by the issuer, not adjusted for inflation." }
+            ],
+            O: [
+                { name: "Options", description: "Contracts that provide the right, not obligation, to buy or sell an asset — widely used in hedging and investment strategies." },
+                { name: "Operating Margin", description: "Profitability ratio measuring what percentage of revenue is left after paying operating expenses." },
+                { name: "Outstanding Shares", description: "Total shares currently held by all shareholders, including restricted shares owned by company insiders." },
+                { name: "Overdraft", description: "Credit facility allowing account holders to withdraw more money than available in their account." },
+                { name: "Over-the-Counter (OTC)", description: "Trading done directly between two parties without a centralized exchange." }
+            ],
+            P: [
+                { name: "Portfolio", description: "A combination of assets held by an investor; diversification helps manage risk and optimize returns." },
+                { name: "P/E Ratio (Price-to-Earnings)", description: "Valuation metric comparing a company's current share price to its earnings per share." },
+                { name: "Principal", description: "Original sum of money borrowed or invested, excluding interest or returns." },
+                { name: "Private Equity", description: "Investment funds that buy and restructure companies not publicly traded on stock exchanges." },
+                { name: "Prospectus", description: "Formal document required by securities regulators providing details about an investment offering." }
+            ],
+            Q: [
+                { name: "Quantitative Easing", description: "A monetary policy used by central banks to inject liquidity into financial markets during slowdowns." },
+                { name: "Quarterly Report", description: "Financial statement filed every three months showing a company's performance and condition." },
+                { name: "Quick Ratio", description: "Liquidity metric measuring a company's ability to meet short-term obligations with its most liquid assets." },
+                { name: "Quoted Price", description: "Most recent price at which a security was traded in the market." }
+            ],
+            R: [
+                { name: "ROE (Return on Equity)", description: "A key metric showing how efficiently a company generates profits from shareholders' capital." },
+                { name: "ROI (Return on Investment)", description: "Performance measure used to evaluate the efficiency of an investment relative to its cost." },
+                { name: "Revenue", description: "Total income generated from business operations before deducting expenses." },
+                { name: "Risk Management", description: "Process of identifying, assessing, and controlling threats to an organization's capital and earnings." },
+                { name: "Recession", description: "Significant decline in economic activity lasting more than a few months, visible in GDP, employment, and trade." }
+            ],
+            S: [
+                { name: "Stocks", description: "Ownership units of a company — core to capital raising and equity valuation in investment banking." },
+                { name: "Shareholders", description: "Individuals or entities that own shares in a company and have ownership rights." },
+                { name: "Securities", description: "Tradable financial instruments such as stocks, bonds, and derivatives." },
+                { name: "Solvency", description: "Company's ability to meet its long-term financial obligations and continue operations." },
+                { name: "Short Selling", description: "Selling borrowed securities with the intention of buying them back later at a lower price." }
+            ],
+            T: [
+                { name: "Treasury Bills", description: "Short-term government debt instruments — considered one of the safest investment vehicles." },
+                { name: "Turnover", description: "Rate at which assets or inventory are replaced during a period, indicating operational efficiency." },
+                { name: "Tax Shield", description: "Reduction in taxable income through allowable deductions like interest payments or depreciation." },
+                { name: "Tender Offer", description: "Public offer to purchase shares from existing shareholders at a specified price during a set timeframe." },
+                { name: "Term Loan", description: "Loan with a fixed repayment schedule and maturity date, typically used for capital expenditures." }
+            ],
+            U: [
+                { name: "Underwriting", description: "Process where investment banks guarantee capital raising by purchasing securities and selling them to investors." },
+                { name: "Unsecured Debt", description: "Loans not backed by collateral, relying solely on the borrower's creditworthiness." },
+                { name: "Utility", description: "Measure of satisfaction or value derived from consuming a good or service in economic theory." },
+                { name: "Upside", description: "Potential for an investment to increase in value or exceed expectations." }
+            ],
+            V: [
+                { name: "Volatility", description: "The degree of variation in an asset's price — higher volatility means higher risk and potential reward." },
+                { name: "Valuation", description: "Process of determining the present worth of a company or asset using various financial models." },
+                { name: "Venture Capital", description: "Financing provided to early-stage companies with high growth potential in exchange for equity." },
+                { name: "Vesting", description: "Process by which an employee earns rights to employer-provided assets over time." },
+                { name: "Variable Costs", description: "Expenses that change in proportion to business activity or production volume." }
+            ],
+            W: [
+                { name: "Working Capital", description: "Short-term liquidity measure showing a company's ability to fund day-to-day operations." },
+                { name: "Warrant", description: "Security giving the holder the right to purchase company stock at a specific price before expiration." },
+                { name: "Wholesale Banking", description: "Banking services between merchant banks and other financial institutions." },
+                { name: "Write-off", description: "Reducing the value of an asset to zero in accounting records when it's deemed uncollectible or worthless." },
+                { name: "WACC (Weighted Average Cost of Capital)", description: "Average rate a company expects to pay to finance its assets, weighted by capital structure." }
+            ],
+            X: [
+                { name: "XIRR (Extended Internal Rate of Return)", description: "A more accurate return metric used when cash flows are uneven — common in real investment scenarios." },
+                { name: "XD (Ex-Dividend)", description: "Stock trading without the right to receive the upcoming declared dividend payment." },
+                { name: "X-Efficiency", description: "Measure of how well a firm uses its resources compared to optimal usage." }
+            ],
+            Y: [
+                { name: "Yield", description: "Annual return earned on an investment; used heavily in bond valuation and fixed-income analysis." },
+                { name: "Yield Curve", description: "Graph showing relationship between bond yields and their maturities, indicating economic expectations." },
+                { name: "Yield to Maturity (YTM)", description: "Total return anticipated on a bond if held until it matures, including all interest payments." },
+                { name: "Year-over-Year (YoY)", description: "Comparison method evaluating financial performance by comparing the same period in different years." }
+            ],
+            Z: [
+                { name: "Zero-Coupon Bond", description: "A bond issued at a discount, offering no periodic interest; returns come entirely at maturity." },
+                { name: "Zombie Company", description: "Business that earns just enough to service debt but cannot pay off principal or invest in growth." },
+                { name: "Z-Score", description: "Statistical measure used to predict bankruptcy probability by analyzing financial ratios." },
+                { name: "Zero-Based Budgeting", description: "Budgeting method where all expenses must be justified for each new period, starting from zero." }
+            ]
+        };
+
+        function showLetter(letter) {
+            console.log('Showing letter:', letter);
+            console.log('Terms available:', financeTerms[letter]);
+            
+            document.getElementById('coverPage').classList.remove('active');
+            document.getElementById('coverPage').style.display = 'none';
+            document.getElementById('contentSection').style.display = 'block';
+            document.getElementById('contentSection').classList.add('active');
+            document.getElementById('letterTitle').textContent = letter;
+            
+            const termsContainer = document.getElementById('termsContainer');
+            termsContainer.innerHTML = '';
+            
+            const terms = financeTerms[letter];
+            
+            if (!terms || terms.length === 0) {
+                termsContainer.innerHTML = '<div class="term-card"><div class="term-name">No terms available</div><div class="term-description">Terms for this letter are coming soon.</div></div>';
+            } else {
+                terms.forEach(term => {
+                    const card = document.createElement('div');
+                    card.className = 'term-card';
+                    card.innerHTML = `
+                        <div class="term-name">${term.name}</div>
+                        <div class="term-description">${term.description}</div>
+                    `;
+                    termsContainer.appendChild(card);
+                });
+            }
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showCover() {
+            document.getElementById('contentSection').classList.remove('active');
+            document.getElementById('contentSection').style.display = 'none';
+            document.getElementById('coverPage').style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Test all letters on page load
+        window.addEventListener('load', function() {
+            const letters = ['A','B','C','D','E','F','G','H','I','J','K','L','M','N','O','P','Q','R','S','T','U','V','W','X','Y','Z'];
+            let allWorking = true;
+            letters.forEach(letter => {
+                if (!financeTerms[letter] || financeTerms[letter].length === 0) {
+                    console.error(`Letter ${letter} has no terms!`);
+                    allWorking = false;
+                }
+            });
+            if (allWorking) {
+                console.log('✓ All 26 letters are working correctly!');
+            }
+        });
+    </script>
+</body>
+</html>
